@@ -23,11 +23,11 @@ jobs:
 
       - name: Create resource pack ZIP
         run: |
-          zip -r "${{ steps.version.outputs.value }}.zip" assets pack.mcmeta pack.png LICENSE
+          zip -r "LowFireRedBlue2PX ${{ steps.version.outputs.value }}.zip" assets pack.mcmeta pack.png LICENSE
 
       - name: Upload ZIP
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ steps.version.outputs.value }}
-          path: ${{ steps.version.outputs.value }}.zip
+          name: LowFireRedBlue2PX ${{ steps.version.outputs.value }}
+          path: LowFireRedBlue2PX ${{ steps.version.outputs.value }}.zip
           if-no-files-found: error
