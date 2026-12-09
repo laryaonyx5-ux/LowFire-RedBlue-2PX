@@ -1,0 +1,7 @@
+{
+  "pack": {
+    "description": "Low Fire - feu rouge et bleu, 2 pixels (sol + écran)",
+    "min_format": 69,
+    "max_format": 999
+  }
+}
