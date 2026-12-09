@@ -1,1 +1,28 @@
+name: Build resource pack ZIP (26.3)
 
+on:
+  push:
+    branches:
+      - "LowFireRedBlue2PX/26.3"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Create resource pack ZIP
+        run: |
+          zip -r LowFire-RedBlue-2PX-26.3.zip assets pack.mcmeta pack.png LICENSE
+
+      - name: Upload ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: LowFire-RedBlue-2PX-26.3
+          path: LowFire-RedBlue-2PX-26.3.zip
+          if-no-files-found: error
