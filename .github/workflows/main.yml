@@ -1,4 +1,5 @@
 name: Build resource pack ZIP (26.4.1)
+# Target: Minecraft Java 26.4.1 (resource pack format 104)
 
 on:
   push:
