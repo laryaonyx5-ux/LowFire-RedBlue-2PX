@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -26,9 +26,12 @@ jobs:
         run: |
           zip -r "LowFireRedBlue2PX ${{ steps.version.outputs.value }}.zip" assets pack.mcmeta pack.png LICENSE
 
-      - name: Upload ZIP
-        uses: actions/upload-artifact@v4
+      - name: Publish direct ZIP download
+        uses: softprops/action-gh-release@v2
         with:
-          name: LowFireRedBlue2PX ${{ steps.version.outputs.value }}
-          path: LowFireRedBlue2PX ${{ steps.version.outputs.value }}.zip
-          if-no-files-found: error
+          tag_name: "resource-pack-${{ steps.version.outputs.value }}"
+          target_commitish: ${{ github.sha }}
+          name: "LowFireRedBlue2PX ${{ steps.version.outputs.value }}"
+          files: "LowFireRedBlue2PX ${{ steps.version.outputs.value }}.zip"
+          fail_on_unmatched_files: true
+          overwrite_files: true
