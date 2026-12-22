@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - "LowFireRedBlue2PX/26.3"
+      - "LowFireRedBlue2PX/26.4.1"
   workflow_dispatch:
 
 permissions:
